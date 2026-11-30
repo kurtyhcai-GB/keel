@@ -3,8 +3,10 @@ import path from "node:path";
 import { AnthropicProvider } from "@/lib/ai/anthropic";
 import { OpenAiCompatibleProvider } from "@/lib/ai/compatible";
 import { GoogleProvider } from "@/lib/ai/google";
+import { GROQ_DEFAULT_MODEL, GroqProvider } from "@/lib/ai/groq";
 import { MockProvider } from "@/lib/ai/mock";
 import { OpenAiProvider } from "@/lib/ai/openai";
+import { OPENROUTER_DEFAULT_MODEL, OpenRouterProvider } from "@/lib/ai/openrouter";
 import type { AiProvider } from "@/lib/ai/types";
 
 export type { AiMessage, AiProvider, AiRequest, AiResult } from "@/lib/ai/types";
@@ -57,6 +59,25 @@ export function resolveProvider(
       provider: new GoogleProvider(env.GOOGLE_API_KEY, env.GOOGLE_MODEL || "gemini-3.6-flash"),
     };
   }
+  if (id === "groq") {
+    const apiKey = env.GROQ_API_KEY?.trim();
+    if (!apiKey) return { mode: "misconfigured", message: "GROQ_API_KEY is not set." };
+    return {
+      mode: "ready",
+      provider: new GroqProvider(apiKey, env.GROQ_MODEL?.trim() || GROQ_DEFAULT_MODEL),
+    };
+  }
+  if (id === "openrouter") {
+    const apiKey = env.OPENROUTER_API_KEY?.trim();
+    if (!apiKey) return { mode: "misconfigured", message: "OPENROUTER_API_KEY is not set." };
+    return {
+      mode: "ready",
+      provider: new OpenRouterProvider(apiKey, env.OPENROUTER_MODEL?.trim() || OPENROUTER_DEFAULT_MODEL, {
+        referer: env.OPENROUTER_HTTP_REFERER?.trim() || undefined,
+        title: env.OPENROUTER_APP_TITLE?.trim() || undefined,
+      }),
+    };
+  }
   if (id === "openai-compatible") {
     if (!env.OPENAI_COMPATIBLE_BASE_URL || !env.OPENAI_COMPATIBLE_MODEL) {
       return {
@@ -75,7 +96,7 @@ export function resolveProvider(
   }
   return {
     mode: "misconfigured",
-    message: `Unknown AI_PROVIDER "${id}". Use local, mock, openai, anthropic, google, or openai-compatible.`,
+    message: `Unknown AI_PROVIDER "${id}". Use local, mock, openai, anthropic, google, groq, openrouter, or openai-compatible.`,
   };
 }
 
