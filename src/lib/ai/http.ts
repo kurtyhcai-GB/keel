@@ -1,6 +1,14 @@
 const RETRYABLE_STATUSES = new Set([429, 500, 502, 503, 504]);
 const MAX_ATTEMPTS = 3;
 
+export type PostJsonOptions = {
+  /**
+   * When set, HTTP 429 throws this message immediately and is not retried.
+   * The provider body is omitted so a daily cap does not surface raw error text.
+   */
+  rateLimitMessage?: string;
+};
+
 function retryDelayMs(attempt: number): number {
   return 250 * (attempt + 1);
 }
@@ -9,6 +17,7 @@ export async function postJson(
   url: string,
   headers: Record<string, string>,
   body: unknown,
+  options?: PostJsonOptions,
 ): Promise<unknown> {
   let lastError: Error | undefined;
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
@@ -25,6 +34,9 @@ export async function postJson(
       } catch {
         throw new Error("The model provider returned a response that was not JSON.");
       }
+    }
+    if (response.status === 429 && options?.rateLimitMessage) {
+      throw new Error(options.rateLimitMessage);
     }
     lastError = new Error(`The model provider returned ${response.status}: ${text.slice(0, 400)}`);
     if (RETRYABLE_STATUSES.has(response.status) && attempt < MAX_ATTEMPTS - 1) {

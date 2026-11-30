@@ -88,7 +88,7 @@ A model draft is filtered: unknown fact ids are dropped, and a `sourceExcerpt` m
 - SQLite through Prisma 7 and the `better-sqlite3` driver adapter. See [Why Prisma](#why-prisma).
 - One local user, created on first use from `LOCAL_USER_ID` / `LOCAL_USER_NAME`. There is no auth.
 - Every persisted record has `userId`, even when a parent row already implies it. Later sign-in should replace `getLocalUser()` with the session user and keep the queries filtered by that id.
-- AI access goes through `AiProvider` in `src/lib/ai/types.ts`. Implementations: OpenAI, Anthropic, Google, and an OpenAI-compatible base URL. `resolveProvider()` picks from `AI_PROVIDER`.
+- AI access goes through `AiProvider` in `src/lib/ai/types.ts`. Implementations: OpenAI, Anthropic, Google, Groq, OpenRouter, and an OpenAI-compatible base URL. `resolveProvider()` picks from `AI_PROVIDER`. Groq and OpenRouter share the OpenAI-compatible chat client.
 - Prompts are markdown files in `prompts/`. `loadPrompt()` reads them from disk.
 
 ### Why Prisma

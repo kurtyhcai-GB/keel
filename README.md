@@ -37,6 +37,17 @@ npm run dev
 
 Open <http://localhost:4317>. You do not need a `.env` file until you want a model. Copy `.env.example` to `.env` when you do. Real keys stay out of git. The first screen is empty. Use **Load sample** in the sidebar for a labeled senior TPM example, then clear it before you add your own record.
 
+### Model providers
+
+`AI_PROVIDER=local` is the default and does not call a model. The setup guide uses Google: `AI_PROVIDER=google`, `GOOGLE_API_KEY`, and `GOOGLE_MODEL=gemini-3.6-flash`. To switch, change `AI_PROVIDER` in `.env` and start Keel again. One provider is active at a time. Google stays the provider that guide walks through.
+
+| Provider | What to set | Free-tier cap |
+| --- | --- | --- |
+| Groq | `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL` (default `openai/gpt-oss-120b`). Requests go to `https://api.groq.com/openai/v1`. | About 1,000 requests per day on the free plan. |
+| OpenRouter | `AI_PROVIDER=openrouter`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` (default `google/gemma-4-31b-it:free`, a current general `:free` model). Requests go to `https://openrouter.ai/api/v1`. Optional `OPENROUTER_HTTP_REFERER` and `OPENROUTER_APP_TITLE` are sent as `HTTP-Referer` and `X-Title`. | `:free` models are about 50 requests per day, or about 1,000 per day after $10 of lifetime credits. |
+
+Those caps belong to the providers and can change. A **429** means the cap was hit. Wait and try again later, or switch provider. Keys are read from the environment and are not written to logs.
+
 Try one evaluation:
 
 1. On **Baseline**, add a role by hand. Put skills the posting will mention, and leave one requirement out so you can see a gap.
