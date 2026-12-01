@@ -48,6 +48,8 @@ Open <http://localhost:4317>. You do not need a `.env` file until you want a mod
 
 Those caps belong to the providers and can change. A **429** means the cap was hit. Wait and try again later, or switch provider. Keys are read from the environment and are not written to logs.
 
+`AI_REQUEST_TIMEOUT_MS` (default `180000`, 3 minutes) is how long Keel waits for one model response. xAI Grok works with `AI_PROVIDER=openai-compatible` and `OPENAI_COMPATIBLE_BASE_URL=https://api.x.ai/v1`.
+
 Try one evaluation:
 
 1. On **Baseline**, add a role by hand. Put skills the posting will mention, and leave one requirement out so you can see a gap.
