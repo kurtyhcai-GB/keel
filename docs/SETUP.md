@@ -222,10 +222,12 @@ On the free tier, `gemini-3.6-flash` allows about **5 requests per minute** and 
 | Anthropic | `AI_PROVIDER=anthropic`, plus `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` (example default `claude-sonnet-4-5`) |
 | Groq | `AI_PROVIDER=groq`, plus `GROQ_API_KEY` and `GROQ_MODEL` (default `openai/gpt-oss-120b`). Free plan is about 1,000 requests per day. |
 | OpenRouter | `AI_PROVIDER=openrouter`, plus `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` (default `google/gemma-4-31b-it:free`). Optional `OPENROUTER_HTTP_REFERER` and `OPENROUTER_APP_TITLE`. `:free` models are about 50 requests per day, or about 1,000 per day after $10 of lifetime credits. |
-| OpenAI-compatible (Ollama, LM Studio, and similar) | `AI_PROVIDER=openai-compatible`, plus `OPENAI_COMPATIBLE_BASE_URL`, `OPENAI_COMPATIBLE_API_KEY` (can be empty), and `OPENAI_COMPATIBLE_MODEL` |
+| OpenAI-compatible (Ollama, LM Studio, and similar) | `AI_PROVIDER=openai-compatible`, plus `OPENAI_COMPATIBLE_BASE_URL`, `OPENAI_COMPATIBLE_API_KEY` (can be empty), and `OPENAI_COMPATIBLE_MODEL`. xAI Grok uses `OPENAI_COMPATIBLE_BASE_URL=https://api.x.ai/v1`. |
 | Local only | `AI_PROVIDER=local` or delete the `.env` file |
 
 Only one provider is active. Set `AI_PROVIDER` to `groq` or `openrouter`, save, and start Keel again. Leave `AI_PROVIDER=google` to keep using Gemini. A **429** from Groq or OpenRouter means the daily free-tier cap was hit. Wait and try again later.
+
+`AI_REQUEST_TIMEOUT_MS` defaults to `180000` (3 minutes) for each AI request. Raise it in `.env` when a reasoning model needs longer.
 
 Without a key, leave `AI_PROVIDER=local`. Keel then stays in a limited local mode: it does not send your text to an AI company, and it only understands a resume if you type it in a special `ROLE:` / `COMPANY:` format (see the README). A normal PDF will be stored, and Keel will say that no roles were extracted.
 
